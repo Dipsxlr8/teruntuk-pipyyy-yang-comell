@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Gita</title>
+<meta name="claude:search" content="Website kejutan untuk Gita: permainan menangkap hati, lalu pertanyaan cinta dengan tombol ya dan tidak. Tampilan langit malam berwarna ungu dan merah muda.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#2a1b4a;--ink:#fff4f8;--pink:#ff6f9f;--gold:#ffd27a;color-scheme:dark}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow:hidden}
+section{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+section[hidden]{display:none}
+h1{font:600 clamp(32px,9vw,54px)/1.15 Fraunces,Georgia,serif;margin:0}
+p{margin:0;max-width:30ch}
+button{font:800 18px Nunito,system-ui,sans-serif;border:0;border-radius:99px;padding:14px 30px;cursor:pointer;background:var(--pink);color:#2a1b4a;touch-action:manipulation}
+#no{background:var(--ink)}
+#arena{position:relative;width:min(100%,420px);height:55%;border:2px dashed #ffffff55;border-radius:24px;overflow:hidden}
+#heart{position:absolute;background:none;padding:8px;font-size:44px;line-height:1;transition:left .25s,top .25s}
+.row{display:flex;gap:16px;align-items:center;justify-content:center;min-height:90px}
+.big{font-size:90px;line-height:1;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.fall{position:fixed;top:-40px;font-size:26px;animation:fall 3s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.big,.fall{animation:none}.fall{display:none}}
+body{background:linear-gradient(#2a1b4abf,#2a1b4abf),url("bg.jpg") center/cover #2a1b4a}
+</style>
+</head>
+<body>
+<section id="s0">
+  <div class="big">🔒</div>
+  <h1>Ada kuncinya</h1>
+  <p id="hint" aria-live="polite">Masukin kuncinya duluu yaa.</p>
+  <input id="key" type="password" inputmode="numeric" aria-label="Kunci" autocomplete="off" autocapitalize="off" style="font:800 18px Nunito,sans-serif;text-align:center;border:0;border-radius:99px;padding:14px;width:min(100%,260px);background:#fff4f8;color:#2a1b4a">
+  <button id="open">Buka</button>
+</section>
+
+<section id="s1" hidden>
+  <div class="big">💌</div>
+  <h1>Hai, Pipyyyyyy</h1>
+  <p>Adaaa pesan Secret buat kamuuuu. Tapi harus main dulu yaaa.</p>
+  <button id="start">jomm main</button>
+</section>
+
+<section id="s2" hidden>
+  <h1>Tangkap hatiku</h1>
+  <p id="msg" aria-live="polite">Ketuk hatinya 10 kali.</p>
+  <div id="arena"><button id="heart" aria-label="Tangkap hati">💖</button></div>
+  <p><span id="score">0</span> dari 10</p>
+</section>
+
+<section id="s5" hidden>
+  <h1>Misi luar angkasa</h1>
+  <p id="info" aria-live="polite">Geser untuk gerak, tembakan otomatis.</p>
+  <canvas id="space" aria-label="Game tembak luar angkasa" style="width:min(100%,420px);height:60%;border-radius:24px;background:#120a26;touch-action:none"></canvas>
+</section>
+
+<section id="s6" hidden>
+  <h1>Cari pasangannya</h1>
+  <p>Pipyy buka dua kartu yang sama sampai semua berpasangan.</p>
+  <div id="cards" style="display:grid;grid-template-columns:repeat(5,56px);gap:8px"></div>
+</section>
+
+<section id="s7" hidden>
+  <div class="big">🌷</div>
+  <h1>Sebelum tuuu…</h1>
+  <p id="thanks" aria-live="polite">Makasih yaaaaa, Gitaaa, sudah mau main sampai sejauh ini.</p>
+  <button id="next">Lanjut</button>
+</section>
+
+<section id="s3" hidden>
+  <div class="big">🌹</div>
+  <h1>Gitaaa, kamuu mahu mahu kah jadi kekasih handa detik ini</h1>
+  <p id="tease" aria-live="polite">Jujur dari hati, ya.</p>
+  <div class="row"><button id="yes">Iyaaaa, mauuu</button><button id="no">gamau</button></div>
+</section>
+
+<section id="s4" hidden>
+  <div class="big" id="endIcon">🥰</div>
+  <h1 id="endTitle">Yeaaaayyyyy timekasih, Gitaaa cantikk</h1>
+  <p id="endText">Mulai hari ini, kamuu aku suka terus by valennn. Kirim jawabanmu ke aku, ya.</p>
+  <div id="send" hidden>
+    <p style="margin:0 auto 10px;user-select:all">Iyaaaa, aku mau 💖</p>
+    <button id="ig">Salin jawaban</button>
+    <p style="margin:10px auto"><a href="https://www.instagram.com/" target="_blank" rel="noopener" style="color:var(--gold)">Buka Instagram</a>, pilih chat aku, tempel, lalu kirim.</p>
+  </div>
+</section>
+
+<button id="mute" hidden aria-label="Nyalakan atau matikan musik" style="position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px 14px">🔊</button>
+<script>
+const $=id=>document.getElementById(id);
+let song;
+function music(){
+  if(song)return;
+  song=new Audio('lagu.mp3');song.loop=true;
+  song.play().then(()=>$('mute').hidden=false).catch(()=>{song=null});
+}
+$('mute').onclick=()=>{
+  const on=!song.paused;
+  on?song.pause():song.play();
+  $('mute').textContent=on?'🔇':'🔊';
+};
+$('ig').onclick=async()=>{
+  try{await navigator.clipboard.writeText('Iyaaaa, aku mau 💖');$('ig').textContent='Tersalin'}
+  catch(e){$('ig').textContent='Tekan lama tulisannya untuk salin'}
+};
+const show=id=>document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
+let score=0,dodge=0;
+const KUNCI='1437';
+function buka(){
+  if($('key').value.trim().toLowerCase()===KUNCI.toLowerCase())show('s1');
+  else{$('hint').textContent='Kuncinya salah, coba lagi yaa.';$('key').value=''}
+}
+$('open').onclick=buka;
+$('key').onkeydown=e=>{if(e.key==='Enter')buka()};
+const notes={3:'Kamu cantik kalau lagi fokus.',5:'Setengah jalann nii Senyum duluuu laas.',8:'Dikit lagi, hatiku hampir kamu dapat.'};
+function move(){
+  const a=$('arena'),h=$('heart');
+  h.style.left=Math.random()*(a.clientWidth-64)+'px';
+  h.style.top=Math.random()*(a.clientHeight-64)+'px';
+}
+$('start').onclick=()=>{music();show('s2');move()};
+$('heart').onclick=()=>{
+  $('score').textContent=++score;
+  if(notes[score])$('msg').textContent=notes[score];
+  if(score>=10)startSpace();else move();
+};
+
+function startSpace(){
+  show('s5');
+  const c=$('space'),x=c.getContext('2d'),W=c.width=c.clientWidth,H=c.height=c.clientHeight;
+  let px=W/2,shots=[],foes=[],kills=0,boss=null,fire=0,spawn=0,last=performance.now();
+  const stars=Array.from({length:40},()=>[Math.random()*W,Math.random()*H]);
+  c.onpointerdown=c.onpointermove=e=>{px=e.clientX-c.getBoundingClientRect().left};
+  onkeydown=e=>{if(e.key==='ArrowLeft')px-=30;if(e.key==='ArrowRight')px+=30};
+  const draw=(t,a,b,s)=>{x.font=s+'px sans-serif';x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,a,b)};
+  function loop(now){
+    const dt=Math.max(0,Math.min((now-last)/1000,.05));last=now;
+    px=Math.max(20,Math.min(W-20,px));
+    x.clearRect(0,0,W,H);
+    stars.forEach(s=>{s[1]=(s[1]+30*dt)%H;x.fillStyle='#ffffff88';x.fillRect(s[0],s[1],2,2)});
+    if((fire-=dt)<0){fire=.22;shots.push({x:px,y:H-55})}
+    if(!boss&&(spawn-=dt)<0){spawn=.6;foes.push({x:25+Math.random()*(W-50),y:-20})}
+    shots.forEach(s=>{s.y-=420*dt;draw('💗',s.x,s.y,16)});
+    foes.forEach(f=>{
+      f.y+=110*dt;draw('👾',f.x,f.y,34);
+      shots.forEach(s=>{if(!f.dead&&!s.dead&&Math.hypot(s.x-f.x,s.y-f.y)<26){s.dead=f.dead=true;kills++}});
+    });
+    foes=foes.filter(f=>!f.dead&&f.y<H+20);
+    if(!boss&&kills>=25){boss={x:W/2,y:70,hp:25,t:0};foes=[]}
+    if(boss){
+      boss.t+=dt;boss.x=W/2+Math.sin(boss.t*1.6)*(W/2-45);
+      draw('👿',boss.x,boss.y,64);
+      shots.forEach(s=>{if(!s.dead&&Math.hypot(s.x-boss.x,s.y-boss.y)<36){s.dead=true;boss.hp--}});
+      x.fillStyle='#ff6f9f';x.fillRect(20,14,(W-40)*Math.max(0,boss.hp)/25,8);
+    }
+    shots=shots.filter(s=>!s.dead&&s.y>-20);
+    draw('🚀',px,H-32,38);
+    $('info').textContent=boss?'Kalahkan bos Si Raguu!':'Alien kena: '+kills+' dari 25';
+    if(boss&&boss.hp<=0){onkeydown=null;startCards()}else requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+const teases=['Eh, yakin pipyyy?','Coba pikir lagi…','Tombolnya malu dipencet.','cobaa lagii, deh.','Hatiku deg degan tauu pipy.','Kalau memang tidak, pencet sekali lagi. Aku terima kok.'];
+$('no').onclick=()=>{
+  if(dodge<teases.length){
+    const n=$('no');
+    $('tease').textContent=teases[dodge++];
+    n.style.transform=dodge<teases.length?`translate(${Math.random()*80-40}px,${Math.random()*100-30}px)`:'none';
+    $('yes').style.transform=`scale(${1+dodge*.06})`;
+    return;
+  }
+  $('endIcon').textContent='🤍';
+  $('endTitle').textContent='Nggaa apa apa, Gitaaaa';
+  $('endText').textContent='Makasih sudah jujur dan sudah mau main sampai akhir.';
+  show('s4');
+};
+function startCards(){
+  show('s6');
+  let open=[],found=0;
+  const icons=['💖','🌹','🍫','🧸','🌙','🍦','🎀','🌸','🍓','🐱','⭐','🎁','🍰','🦋','🌈'];
+  [...icons,...icons].sort(()=>Math.random()-.5).forEach(icon=>{
+    const b=document.createElement('button');
+    b.textContent='?';b.setAttribute('aria-label','Kartu');
+    b.style.cssText='height:56px;padding:0;border-radius:12px;font-size:26px';
+    b.onclick=()=>{
+      if(open.length>1||b.textContent!=='?')return;
+      b.textContent=icon;open.push(b);
+      if(open.length<2)return;
+      if(open[0].textContent===open[1].textContent){
+        open=[];
+        if(++found===icons.length)setTimeout(()=>show('s7'),800);
+      }else setTimeout(()=>{open.forEach(o=>o.textContent='?');open=[]},800);
+    };
+    $('cards').appendChild(b);
+  });
+}
+const lines=['Makasih sudah hadir dan bikin hariku lebih seru.','Makasih buat tawa kamu yang selalu bikin aku semangat.','Makasih sudah jadi kamu, apa adanya.','Dan sekarang aku mau jujur… aku suka kamuuuu, Gitaaaa.'];
+let line=0;
+$('next').onclick=()=>{
+  if(line<lines.length)$('thanks').textContent=lines[line++];
+  else show('s3');
+};
+$('yes').onclick=()=>{
+  show('s4');$('send').hidden=false;
+  for(let i=0;i<40;i++){
+    const f=document.createElement('span');
+    f.className='fall';f.textContent=['💖','🌸','✨'][i%3];
+    f.style.left=Math.random()*100+'vw';f.style.animationDelay=Math.random()*2+'s';
+    document.body.appendChild(f);f.onanimationend=()=>f.remove();
+  }
+};
+</script>
+</body>
+</html>
